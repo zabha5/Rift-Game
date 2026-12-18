@@ -1,0 +1,56 @@
+# =============================================================================
+# RIFT: ROBOT INVASION — Unity 6 + Node.js Operator Dashboard .gitignore
+# =============================================================================
+
+# Unity generated caches, logs, temp & local IDE files
+RIFT_RobotInvasion/[Ll]ibrary/
+RIFT_RobotInvasion/[Tt]emp/
+RIFT_RobotInvasion/[Oo]bj/
+RIFT_RobotInvasion/[Bb]uild/
+RIFT_RobotInvasion/[Bb]uilds/
+RIFT_RobotInvasion/[Ll]ogs/
+RIFT_RobotInvasion/[Uu]ser[Ss]ettings/
+RIFT_RobotInvasion/[Mm]emoryCaptures/
+RIFT_RobotInvasion/[Rr]ecordings/
+RIFT_RobotInvasion/Backups/
+RIFT_RobotInvasion/.vscode/
+RIFT_RobotInvasion/.vs/
+RIFT_RobotInvasion/*.csproj
+RIFT_RobotInvasion/*.unityproj
+RIFT_RobotInvasion/*.sln
+RIFT_RobotInvasion/*.slnx
+RIFT_RobotInvasion/*.suo
+RIFT_RobotInvasion/*.tmp
+RIFT_RobotInvasion/*.user
+RIFT_RobotInvasion/*.userprefs
+RIFT_RobotInvasion/*.pidb
+RIFT_RobotInvasion/*.booproj
+RIFT_RobotInvasion/*.svd
+RIFT_RobotInvasion/*.pdb
+RIFT_RobotInvasion/*.mdb
+RIFT_RobotInvasion/*.opendb
+RIFT_RobotInvasion/*.VC.db
+RIFT_RobotInvasion/*.pidb.meta
+RIFT_RobotInvasion/*.pdb.meta
+RIFT_RobotInvasion/*.mdb.meta
+RIFT_RobotInvasion/sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Large unimported third-party archive (729 MB).
+# The 3 weapons used by RIFT (HK416D, SCAR-L MK16, FN F2000) are already imported inside
+# RIFT_RobotInvasion/Assets/RIFT/Weapons/Imported/ and ARE committed in this repository.
+RetroFleshed_Arsenal128_v2_GameReady_1024_Lossless/
+
+# Node.js / Operator Server runtime files
+node_modules/
+npm-debug.log*
+.env
+.env.local
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

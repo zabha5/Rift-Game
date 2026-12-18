@@ -1,0 +1,19 @@
+{
+  "name": "RIFT Operator Command Center",
+  "short_name": "RIFT Operator",
+  "description": "RIFT: ROBOT INVASION standalone PC & VR Multiplayer Arcade Operator Dashboard",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090c10",
+  "theme_color": "#0d1219",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

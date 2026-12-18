@@ -1,0 +1,11 @@
+{
+  "port": 8080,
+  "operatorPin": "4096",
+  "unityMatchServerHost": "127.0.0.1",
+  "unityMatchServerPort": 7777,
+  "pcGameExePath": "../RIFT_RobotInvasion/Builds/Windows/RIFT_RobotInvasion.exe",
+  "questApkPath": "../RIFT_RobotInvasion/Builds/Android/RIFT_Quest3S.apk",
+  "questPackageName": "com.riftstudios.riftrobotinvasion",
+  "adbPath": "",
+  "headsetOfflineTimeoutSeconds": 15
+}

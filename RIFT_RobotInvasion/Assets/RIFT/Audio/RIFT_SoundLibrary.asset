@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 012f816838b7e6148997036b7a208b43, type: 3}
+  m_Name: RIFT_SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::RIFT.Audio.SoundLibrary
+  backgroundMusic: {fileID: 8300000, guid: d41f137b31580df448ffcf5e0e72142e, type: 3}
+  environmentAmbience: {fileID: 8300000, guid: 91ea985a981512542b193a2ab6bd28d4, type: 3}
+  sounds:
+  - key: RifleShoot
+    channel: 1
+    clip: {fileID: 8300000, guid: 85ac414a6e779dd42a67163b7fbcd020, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 85ac414a6e779dd42a67163b7fbcd020, type: 3}
+    - {fileID: 8300000, guid: 49f23deb6ab58bc4daf0bd51511f66ee, type: 3}
+    defaultVolume: 0.72
+    pitchMin: 0.96
+    pitchMax: 1.05
+    minRetriggerInterval: 0.04
+  - key: SidearmShoot
+    channel: 1
+    clip: {fileID: 8300000, guid: 5e42a04f2df75ab4fba7492100fd6ad1, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 5e42a04f2df75ab4fba7492100fd6ad1, type: 3}
+    defaultVolume: 0.75
+    pitchMin: 0.97
+    pitchMax: 1.04
+    minRetriggerInterval: 0.06
+  - key: MagOut
+    channel: 1
+    clip: {fileID: 8300000, guid: 2be13043e785718428738f2bd7f32cda, type: 3}
+    variations: []
+    defaultVolume: 0.85
+    pitchMin: 0.98
+    pitchMax: 1.02
+    minRetriggerInterval: 0.02
+  - key: MagInsert
+    channel: 1
+    clip: {fileID: 8300000, guid: a79d6fcc2bf76a74696cefd45b01775a, type: 3}
+    variations: []
+    defaultVolume: 0.92
+    pitchMin: 0.98
+    pitchMax: 1.02
+    minRetriggerInterval: 0.02
+  - key: BoltRack
+    channel: 1
+    clip: {fileID: 8300000, guid: 091b8c5b1d077444eb4c5b7d30e88ea0, type: 3}
+    variations: []
+    defaultVolume: 0.88
+    pitchMin: 0.97
+    pitchMax: 1.03
+    minRetriggerInterval: 0.02
+  - key: WeaponSwitch
+    channel: 1
+    clip: {fileID: 8300000, guid: f5f2b0918ce31c04cab29f29506530a8, type: 3}
+    variations: []
+    defaultVolume: 0.75
+    pitchMin: 0.96
+    pitchMax: 1.04
+    minRetriggerInterval: 0.02
+  - key: EmptyClick
+    channel: 1
+    clip: {fileID: 8300000, guid: ded0dd2a969038a4597438dc0baa2169, type: 3}
+    variations: []
+    defaultVolume: 0.8
+    pitchMin: 0.97
+    pitchMax: 1.03
+    minRetriggerInterval: 0.02
+  - key: ImpactMetal
+    channel: 2
+    clip: {fileID: 8300000, guid: 7bb152f9db41f12459ebb5e30f60068a, type: 3}
+    variations: []
+    defaultVolume: 0.65
+    pitchMin: 0.9
+    pitchMax: 1.12
+    minRetriggerInterval: 0.02
+  - key: RobotStep
+    channel: 2
+    clip: {fileID: 8300000, guid: a03a2c1b02b1dea44afdba836e44de6a, type: 3}
+    variations: []
+    defaultVolume: 0.45
+    pitchMin: 0.9
+    pitchMax: 1.1
+    minRetriggerInterval: 0.02
+  - key: RobotAttack
+    channel: 2
+    clip: {fileID: 8300000, guid: 0416016a00671174b896a243e717ce7b, type: 3}
+    variations: []
+    defaultVolume: 0.85
+    pitchMin: 0.92
+    pitchMax: 1.08
+    minRetriggerInterval: 0.02
+  - key: RobotHit
+    channel: 2
+    clip: {fileID: 8300000, guid: e659debec1494c243886875f17721490, type: 3}
+    variations: []
+    defaultVolume: 0.75
+    pitchMin: 0.92
+    pitchMax: 1.08
+    minRetriggerInterval: 0.02
+  - key: RobotDeath
+    channel: 2
+    clip: {fileID: 8300000, guid: b07d0c0108a0944458ab6b331eeef761, type: 3}
+    variations:
+    - {fileID: 8300000, guid: b07d0c0108a0944458ab6b331eeef761, type: 3}
+    - {fileID: 8300000, guid: eab0b9480ebe83b4fb04ead665c5be16, type: 3}
+    defaultVolume: 0.78
+    pitchMin: 0.92
+    pitchMax: 1.06
+    minRetriggerInterval: 0.08
+  - key: HitMarker
+    channel: 4
+    clip: {fileID: 8300000, guid: 02f64a960ec7999498578f0b3d7da938, type: 3}
+    variations: []
+    defaultVolume: 0.68
+    pitchMin: 0.96
+    pitchMax: 1.06
+    minRetriggerInterval: 0.02
+  - key: PlayerHurt
+    channel: 4
+    clip: {fileID: 8300000, guid: 37fcea8070ff26d44bd2bb45ab2af00b, type: 3}
+    variations: []
+    defaultVolume: 0.88
+    pitchMin: 0.95
+    pitchMax: 1.05
+    minRetriggerInterval: 0.02
+  - key: WaveStart
+    channel: 4
+    clip: {fileID: 8300000, guid: b77804c03504cfc48b3cf6e81e26048b, type: 3}
+    variations: []
+    defaultVolume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    minRetriggerInterval: 0.02
+  - key: UIClick
+    channel: 4
+    clip: {fileID: 8300000, guid: 5c8e86ea8ae0bae4eb719814df478334, type: 3}
+    variations: []
+    defaultVolume: 0.68
+    pitchMin: 0.98
+    pitchMax: 1.02
+    minRetriggerInterval: 0.02

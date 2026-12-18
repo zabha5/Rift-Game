@@ -1,0 +1,19 @@
+{
+  "project": "RIFT: ROBOT INVASION",
+  "version": "1.0",
+  "unity": "Unity 6",
+  "platform": "Meta Quest 3S VR",
+  "players": 8,
+  "assets": [
+    "ScoutRobot",
+    "SoldierRobot",
+    "FlyingRobot",
+    "EnergyRifle",
+    "PlasmaShotgun",
+    "RocketLauncher",
+    "WaitingRoom",
+    "Arena"
+  ],
+  "previews_in": "Previews/",
+  "documentation": "Documentation/RIFT_Unity_Setup_Document.docx"
+}

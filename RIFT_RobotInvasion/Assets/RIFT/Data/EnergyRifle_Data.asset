@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774041ae906d00f47a8c363340e3e2a8, type: 3}
+  m_Name: EnergyRifle_Data
+  m_EditorClassIdentifier: Assembly-CSharp::RIFT.Weapons.WeaponData
+  weaponName: HK416D ASSAULT RIFLE
+  isAutomatic: 1
+  damage: 25
+  fireRate: 8
+  range: 140
+  hipSpreadDegrees: 0.8
+  aimSpreadDegrees: 0.12
+  recoilKick: 0.82
+  magazineCapacity: 30
+  startingReserveAmmo: 120
+  maxReserveAmmo: 240
+  reloadDuration: 1.95
+  shootSoundKey: RifleShoot
+  magOutSoundKey: MagOut
+  magInsertSoundKey: MagInsert
+  boltRackSoundKey: BoltRack
+  emptySoundKey: EmptyClick
+  switchSoundKey: WeaponSwitch
+  impactSoundKey: ImpactMetal
+  muzzleFlashPrefab: {fileID: 7684344968837256762, guid: efa86d7cf09e6be4ab8c456d2f9869e7, type: 3}
+  muzzleSmokePrefab: {fileID: 7245798142878961037, guid: 0e72133551f336b41983d5c291645c10, type: 3}
+  shellCasingPrefab: {fileID: 3103223717985168644, guid: a92be707d1914094692831a51bb7fe1c, type: 3}
+  impactEffectPrefab: {fileID: 8619395575438840297, guid: 1aed84e9674a5884880fa82e411190e7, type: 3}
+  enemyHitEffectPrefab: {fileID: 3692069440480966981, guid: 4ef94ba55e5595a4db7eee5500741066, type: 3}
+  tracerPrefab: {fileID: 5737233054950115901, guid: 77ad45226b7f6014d823cae6b226c880, type: 3}
+  hipLocalPosition: {x: 0.19, y: -0.18, z: 0.36}
+  aimLocalPosition: {x: -0, y: -0.10931304, z: 0.25}
+  sprintLocalPosition: {x: 0.14, y: -0.24, z: 0.3}
+  sprintLocalEuler: {x: 14, y: -26, z: 8}
+  kickbackDistance: 0.038
+  recoilPitchAngle: 2.8
+  boltTravelDistance: 0.055

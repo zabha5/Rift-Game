@@ -1,0 +1,19 @@
+RETROFLESHED ROYALTY-FREE COMMERCIAL & PERSONAL GAME ASSET LICENSE
+
+Copyright (c) 2026 Marc Macbain / RetroFleshed
+
+1. PERMITTED USE (FREE FOR COMMERCIAL & PERSONAL PROJECTS)
+Permission is hereby granted, free of charge, to any person or studio obtaining a copy
+of these 3D models, textures, and engine helper scripts ("the Assets") to use, modify,
+render, compile, and embed them in unlimited commercial or non-commercial video games,
+simulations, videos, VR/AR apps, and interactive software without royalties or
+attribution required (credit to "RetroFleshed" is appreciated, never mandatory).
+
+2. RESTRICTIONS
+You may NOT redistribute, repackage, upload, or resell the raw or lightly modified
+Assets as a standalone asset pack, model library, texture pack, or competing marketplace
+/ AI training dataset. Distribution is permitted only when embedded or compiled inside
+your own software, game, or video production.
+
+3. WARRANTY
+THE ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

@@ -1,0 +1,3 @@
+PLACEHOLDER — Export RocketLauncher.fbx from Blender/Maya using Spec.md in this folder.
+Rename this file to RocketLauncher.fbx after export.
+Pivot / Rig / Grip / Muzzle specs are in Spec.md and in Documentation/RIFT_Unity_Setup_Document.docx

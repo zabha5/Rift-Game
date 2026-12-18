@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gaming-cyber" data-font="gaming" data-scale="normal" data-accent="amber" data-fx="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070a10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RIFT: ROBOT INVASION — Gaming Operator Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="brightness-stage" class="brightness-stage">
+    <div class="cyber-grid-bg" aria-hidden="true"></div>
+
+    <!-- OPERATOR LOGIN OVERLAY -->
+    <div id="login-screen" class="login-overlay">
+      <div class="login-card hud-frame">
+        <div class="login-emblem">
+          <img src="/icon.svg" alt="RIFT" class="login-logo" />
+          <div>
+            <div class="brand-kicker">RIFT ARCADE OS // GAMING COMMAND</div>
+            <h1 class="display-font">RIFT: ROBOT INVASION</h1>
+          </div>
+        </div>
+
+        <div class="version-pills">
+          <span class="v-pill pc">PC • SINGLE-PLAYER + INFANTRY SOLDIER</span>
+          <span class="v-pill vr">VR • TEAM PvP + 3D WAITING ROOM</span>
+        </div>
+
+        <p class="login-hint">Enter Operator PIN to unlock Standalone PC &amp; 3D Waiting Room Launcher, Gaming Display Studio, VR Squad Control &amp; USB Debugging.</p>
+
+        <form id="login-form" class="login-form">
+          <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="ENTER PIN (4096)" maxlength="12" required />
+          <button type="submit" class="btn btn-primary btn-lg">ENGAGE COMMAND CENTER</button>
+        </form>
+        <div id="login-error" class="login-error hidden"></div>
+      </div>
+    </div>
+
+    <!-- MAIN OPERATOR APP SHELL -->
+    <div id="app-shell" class="app-shell hidden">
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="/icon.svg" alt="RIFT" class="topbar-logo" />
+          <div>
+            <div class="topbar-title display-font">RIFT OPERATOR COMMAND</div>
+            <div class="topbar-sub">Gaming Arcade Control • PC Standalone &amp; Quest VR Multiplayer</div>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="status-chip" id="hdr-sse-chip">
+            <span class="dot"></span>
+            <span id="hdr-sse-text">SYNCING</span>
+          </div>
+          <div class="status-chip" id="hdr-pc-chip">
+            <span class="chip-label">3D APP</span>
+            <span id="hdr-pc-text">READY</span>
+          </div>
+          <div class="status-chip" id="hdr-vr-chip">
+            <span class="chip-label">VR MATCH</span>
+            <span id="hdr-vr-text">IDLE</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-toggle-display-studio" class="btn btn-accent btn-sm">GAMING MODE &amp; DISPLAY</button>
+          <button id="btn-copy-tablet-url" class="btn btn-ghost btn-sm" title="Copy Tablet Dashboard URL">
+            <span id="hdr-tablet-url">http://localhost:8080</span>
+          </button>
+          <button id="btn-install-pwa" class="btn btn-cyan btn-sm hidden">INSTALL APP</button>
+          <button id="btn-logout" class="btn btn-outline btn-sm">LOCK</button>
+        </div>
+      </header>
+
+      <!-- LIVE DISPLAY / GAMING MODE / FONT / COLOR / BRIGHTNESS STUDIO DRAWER -->
+      <section id="display-studio" class="display-studio hidden">
+        <div class="studio-grid">
+          <div class="studio-group">
+            <span class="studio-label">GAMING MODE THEME</span>
+            <div class="pill-group" id="theme-buttons">
+              <button class="pill-btn active" data-theme-set="gaming-cyber">CYBER GAMING</button>
+              <button class="pill-btn" data-theme-set="esports-crimson">ESPORTS CRIMSON</button>
+              <button class="pill-btn" data-theme-set="tactical-stealth">TACTICAL STEALTH</button>
+              <button class="pill-btn" data-theme-set="bright-arena">BRIGHT ARENA</button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <span class="studio-label">ACCENT GLOW COLOR</span>
+            <div class="swatch-row" id="accent-swatches">
+              <button class="swatch active" data-accent-set="amber" style="--sw:#ff9f1c" title="Tactical Amber"></button>
+              <button class="swatch" data-accent-set="cyan" style="--sw:#00e5ff" title="Cyber Cyan"></button>
+              <button class="swatch" data-accent-set="emerald" style="--sw:#00f59b" title="Neon Emerald"></button>
+              <button class="swatch" data-accent-set="crimson" style="--sw:#ff3358" title="Overdrive Red"></button>
+              <button class="swatch" data-accent-set="violet" style="--sw:#a855f7" title="Plasma Violet"></button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <span class="studio-label">BRIGHTNESS <strong id="brightness-readout" class="mono">105%</strong></span>
+            <div class="slider-row">
+              <input id="brightness-slider" type="range" min="70" max="135" step="5" value="105" />
+              <button id="btn-brightness-reset" class="btn btn-ghost btn-sm">RESET</button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <span class="studio-label">FONT STYLE &amp; TEXT SIZE</span>
+            <div class="pill-group">
+              <select id="font-family-select" class="mini-select">
+                <option value="gaming">Gaming Sci-Fi HUD</option>
+                <option value="clean">Tactical Clean Pro</option>
+                <option value="mono">Command Monospace</option>
+              </select>
+              <select id="font-scale-select" class="mini-select">
+                <option value="compact">Compact Text</option>
+                <option value="normal" selected>Standard Text</option>
+                <option value="large">Large Gaming Text</option>
+                <option value="xl">XL Tablet Mode</option>
+              </select>
+              <button id="btn-toggle-fx" class="pill-btn active">HUD GLOW: ON</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="sidebar" id="main-nav">
+          <button class="nav-btn active" data-tab="home">
+            <span class="nav-tag">01</span>
+            <span class="nav-text">Command Home</span>
+          </button>
+          <button class="nav-btn" data-tab="waiting-room">
+            <span class="nav-tag">02</span>
+            <span class="nav-text">Waiting Room</span>
+            <span class="nav-badge" id="nav-wr-count">0</span>
+          </button>
+          <button class="nav-btn" data-tab="match">
+            <span class="nav-tag">03</span>
+            <span class="nav-text">VR Match Control</span>
+          </button>
+          <button class="nav-btn" data-tab="usb">
+            <span class="nav-tag">04</span>
+            <span class="nav-text">USB &amp; Devices</span>
+            <span class="nav-badge" id="nav-usb-count">0</span>
+          </button>
+          <button class="nav-btn" data-tab="monitor">
+            <span class="nav-tag">05</span>
+            <span class="nav-text">Live Monitor</span>
+          </button>
+          <button class="nav-btn" data-tab="history">
+            <span class="nav-tag">06</span>
+            <span class="nav-text">Match History</span>
+          </button>
+        </nav>
+
+        <!-- MAIN TAB CONTENT -->
+        <main class="content">
+          <!-- TAB 1: COMMAND HOME -->
+          <section id="tab-home" class="tab-panel active">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">DUAL-PLATFORM LAUNCH DECK</div>
+                <h2 class="display-font">RIFT Arcade Command Center</h2>
+                <p class="muted">Launch PC Single-Player, open the 3D Waiting Room even without a VR headset connected, or command VR-only Team vs Team matches.</p>
+              </div>
+              <div class="quick-stats">
+                <div class="stat-pill"><span class="k">ONLINE VR</span><span class="v" id="home-online-vr">0</span></div>
+                <div class="stat-pill blue"><span class="k">TEAM A</span><span class="v" id="home-team-a">0</span></div>
+                <div class="stat-pill red"><span class="k">TEAM B</span><span class="v" id="home-team-b">0</span></div>
+                <div class="stat-pill"><span class="k">MATCHES</span><span class="v" id="home-matches-count">0</span></div>
+              </div>
+            </div>
+
+            <div class="dual-deck">
+              <!-- PC VERSION CARD -->
+              <article class="deck-card hud-frame deck-pc">
+                <div class="deck-top">
+                  <div>
+                    <span class="platform-badge pc">PC VERSION • SINGLE-PLAYER ONLY</span>
+                    <h3 class="display-font">RIFT: Robot Invasion (Standalone)</h3>
+                  </div>
+                  <span class="state-badge" id="pc-state-badge">READY</span>
+                </div>
+
+                <p class="deck-desc">
+                  Runs your updated standalone Windows FPS executable outside Unity with your uploaded <strong>Infantry Soldier</strong> character (Main Menu showcase + press <code>[V]</code> for 1st/3rd person) and <strong>3D Enemy Spawn Portals</strong>.
+                </p>
+
+                <div class="meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-k">Executable</span>
+                    <span class="meta-v mono" id="pc-exe-status">Checking...</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-k">Active Window</span>
+                    <span class="meta-v mono" id="pc-pid-value">Stopped</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-k">Active Character</span>
+                    <span class="meta-v">Infantry Soldier GLB (Camo)</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-k">Controls</span>
+                    <span class="meta-v">KB/Mouse + PS4 DualShock 4</span>
+                  </div>
+                </div>
+
+                <div class="deck-actions">
+                  <button id="btn-launch-pc" class="btn btn-primary btn-lg">LAUNCH PC GAME</button>
+                  <button id="btn-stop-pc" class="btn btn-danger btn-lg" disabled>STOP 3D WINDOW</button>
+                </div>
+              </article>
+
+              <!-- VR & 3D WAITING ROOM CARD -->
+              <article class="deck-card hud-frame deck-vr">
+                <div class="deck-top">
+                  <div>
+                    <span class="platform-badge vr">VR MULTIPLAYER ONLY • OPEN WAITING ROOM ANYTIME</span>
+                    <h3 class="display-font">VR Waiting Room &amp; Arena PvP</h3>
+                  </div>
+                  <span class="state-badge" id="vr-state-badge">IDLE</span>
+                </div>
+
+                <p class="deck-desc">
+                  Open the <strong>3D VR Waiting Room</strong> right on this PC even with <strong>zero VR headsets connected</strong> (WASD walkthrough + Blue/Red Infantry Soldiers + 3 Weapon Racks), or command live Meta Quest 3S multiplayer squads.
+                </p>
+
+                <div class="meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-k">Waiting Room Squads</span>
+                    <span class="meta-v" id="vr-wr-summary">0 Online • Blue 0 vs Red 0</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-k">VR Avatars</span>
+                    <span class="meta-v">Infantry Soldier (Blue / Red)</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-k">Active Match ID</span>
+                    <span class="meta-v mono" id="vr-match-id">No Active Match</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-k">Match Server</span>
+                    <span class="meta-v mono" id="vr-server-endpoint">—</span>
+                  </div>
+                </div>
+
+                <div class="deck-actions three-actions">
+                  <button id="btn-home-open-3d-wr" class="btn btn-cyan btn-lg">OPEN 3D WAITING ROOM (NO VR)</button>
+                  <button id="btn-home-open-3d-arena" class="btn btn-outline btn-lg">PREVIEW 3D VR ARENA</button>
+                  <button class="btn btn-blue btn-lg" data-goto="waiting-room">SQUAD WAITING ROOM UI</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- QUICK DISPLAY & INFRASTRUCTURE STRIP -->
+            <div class="card hud-frame infra-card">
+              <div class="card-head">
+                <h3 class="display-font">System Readiness &amp; Tablet Access</h3>
+                <div class="header-actions">
+                  <button class="btn btn-accent btn-sm" id="btn-home-open-studio">CUSTOMIZE THEME / BRIGHTNESS / FONT</button>
+                  <button class="btn btn-outline btn-sm" data-goto="usb">USB DEBUGGING TOOLS</button>
+                </div>
+              </div>
+              <div class="infra-grid">
+                <div class="infra-box">
+                  <span class="meta-k">Tablet Operator App URL (LAN Wi-Fi)</span>
+                  <span class="meta-v mono" id="infra-tablet-url">http://localhost:8080</span>
+                  <small class="muted">Open on Android Tablet or push via USB &rarr; tap "Add to Home Screen".</small>
+                </div>
+                <div class="infra-box">
+                  <span class="meta-k">USB Debugging Engine (ADB)</span>
+                  <span class="meta-v" id="infra-adb-status">Checking...</span>
+                  <small class="muted">Direct USB Quest APK install &amp; wireless ADB setup.</small>
+                </div>
+                <div class="infra-box">
+                  <span class="meta-k">Quest 3S APK Package</span>
+                  <span class="meta-v" id="infra-apk-status">Checking...</span>
+                  <small class="muted mono">Builds/Android/RIFT_Quest3S.apk</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: WAITING ROOM (WORKS WITH OR WITHOUT VR HEADSETS!) -->
+          <section id="tab-waiting-room" class="tab-panel">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">8-BAY TACTICAL STAGING CHAMBER • NO VR REQUIRED TO OPEN</div>
+                <h2 class="display-font">Waiting Room — Live Squad Staging</h2>
+                <p class="muted">Open the walkable 3D Waiting Room right on your PC without VR hardware, or load a Demo Squad to test Team Blue vs Red assignments and match controls immediately.</p>
+              </div>
+              <div class="header-actions">
+                <button id="btn-wr-open-3d" class="btn btn-cyan">OPEN 3D WAITING ROOM (NO VR)</button>
+                <button id="btn-wr-load-demo" class="btn btn-primary">LOAD DEMO SQUAD (NO VR TEST)</button>
+                <button id="btn-wr-clear-demo" class="btn btn-ghost">CLEAR DEMO</button>
+              </div>
+            </div>
+
+            <div class="waiting-room-grid">
+              <!-- TEAM A (BLUE) BAYS -->
+              <div class="wr-column hud-frame wr-blue">
+                <div class="wr-col-head">
+                  <span class="team-dot blue"></span>
+                  <h3 class="display-font">TEAM A — BLUE SQUAD</h3>
+                  <span class="count-pill blue" id="wr-blue-count">0 / 4</span>
+                </div>
+                <div id="wr-blue-bays" class="bay-list"></div>
+              </div>
+
+              <!-- CENTER HOLOGRAPHIC TABLE & UNASSIGNED QUEUE -->
+              <div class="wr-column hud-frame wr-center">
+                <div class="holo-card">
+                  <div class="holo-label">VR_LOBBY HOLOGRAPHIC MISSION TABLE</div>
+                  <div class="holo-status display-font" id="wr-match-status">WAITING ROOM OPEN</div>
+                  <div class="holo-sub" id="wr-ready-summary">0 Online • 0 Blue vs 0 Red</div>
+                  <div class="holo-character-note">Active Avatar: <strong>Infantry Soldier GLB</strong> (Blue &amp; Red Uniforms)</div>
+                  <div class="holo-actions">
+                    <button id="btn-wr-quick-launch" class="btn btn-primary btn-block">QUICK LAUNCH 5m VR MATCH</button>
+                    <button class="btn btn-outline btn-sm btn-block" data-goto="match">ADVANCED MATCH RULES &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="unassigned-box">
+                  <div class="wr-col-head">
+                    <h3 class="display-font">UNASSIGNED HEADSETS</h3>
+                    <span class="count-pill" id="wr-unassigned-count">0</span>
+                  </div>
+                  <div id="wr-unassigned-list" class="unassigned-list"></div>
+                </div>
+              </div>
+
+              <!-- TEAM B (RED) BAYS -->
+              <div class="wr-column hud-frame wr-red">
+                <div class="wr-col-head">
+                  <span class="team-dot red"></span>
+                  <h3 class="display-font">TEAM B — RED SQUAD</h3>
+                  <span class="count-pill red" id="wr-red-count">0 / 4</span>
+                </div>
+                <div id="wr-red-bays" class="bay-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: VR MATCH CONTROL -->
+          <section id="tab-match" class="tab-panel">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">SERVER-AUTHORITATIVE PvP ENGINE</div>
+                <h2 class="display-font">VR Multiplayer Match Control</h2>
+                <p class="muted">Configure Team A (Blue) vs Team B (Red) rules. Multiplayer combat runs exclusively on VR headsets.</p>
+              </div>
+              <div class="header-actions">
+                <span class="platform-badge vr">VR MULTIPLAYER ONLY</span>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="card hud-frame">
+                <div class="card-head"><h3 class="display-font">Match Rules &amp; Arena Configuration</h3></div>
+                <form id="match-config-form" class="form-grid">
+                  <label>
+                    <span>Game Mode</span>
+                    <select id="cfg-mode">
+                      <option value="TimedTeamBattle">Timed Team Battle (Blue vs Red)</option>
+                      <option value="TeamDeathmatch">Team Deathmatch (Score Limit)</option>
+                      <option value="PracticeMode">VR Practice Mode (1+ Players)</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>VR Arena Map</span>
+                    <select id="cfg-arena">
+                      <option value="VR_Arena_PvP">VR_Arena_PvP (Industrial Combat Arena)</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Duration (Minutes)</span>
+                    <input id="cfg-duration" type="number" min="1" max="60" value="5" />
+                  </label>
+                  <label>
+                    <span>Score Limit</span>
+                    <input id="cfg-score-limit" type="number" min="1" max="200" value="25" />
+                  </label>
+                  <label>
+                    <span>Team Size (Per Team)</span>
+                    <input id="cfg-team-size" type="number" min="1" max="8" value="4" />
+                  </label>
+                  <label>
+                    <span>Max VR Players</span>
+                    <input id="cfg-max-players" type="number" min="2" max="16" value="8" />
+                  </label>
+                  <label>
+                    <span>Player Health (HP)</span>
+                    <input id="cfg-health" type="number" min="25" max="500" value="100" />
+                  </label>
+                  <label>
+                    <span>Respawn Delay (Seconds)</span>
+                    <input id="cfg-respawn" type="number" min="1" max="30" value="5" />
+                  </label>
+                  <label class="checkbox-row">
+                    <input id="cfg-friendly-fire" type="checkbox" />
+                    <span>Enable Friendly Fire</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input id="cfg-offline-override" type="checkbox" />
+                    <span>Allow Offline Override (No-VR Test)</span>
+                  </label>
+                  <div class="form-full">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">LAUNCH VR MULTIPLAYER MATCH</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card hud-frame">
+                <div class="card-head"><h3 class="display-font">Active Session Controls</h3></div>
+                <div class="match-summary-box">
+                  <div class="ms-row"><span>Status</span><strong id="mc-status">IDLE</strong></div>
+                  <div class="ms-row"><span>Match ID</span><strong class="mono" id="mc-id">—</strong></div>
+                  <div class="ms-row"><span>Platform Lock</span><strong>VR_ONLY (Meta Quest 3S)</strong></div>
+                  <div class="ms-row"><span>Blue vs Red</span><strong><span class="txt-blue" id="mc-blue">0</span> vs <span class="txt-red" id="mc-red">0</span></strong></div>
+                  <div class="ms-row"><span>Time Remaining</span><strong class="mono" id="mc-timer">05:00</strong></div>
+                </div>
+
+                <div class="control-stack">
+                  <button id="btn-pause-match" class="btn btn-outline btn-lg">PAUSE MATCH</button>
+                  <button id="btn-resume-match" class="btn btn-cyan btn-lg">RESUME MATCH</button>
+                  <button id="btn-end-match" class="btn btn-danger btn-lg">END MATCH &amp; RECORD WINNER</button>
+                  <div class="btn-row">
+                    <button id="btn-cancel-match" class="btn btn-ghost">CANCEL MATCH</button>
+                    <button id="btn-reset-match" class="btn btn-ghost">RETURN TO WAITING ROOM</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: USB DEBUGGING & HEADSET DEVICES -->
+          <section id="tab-usb" class="tab-panel">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">ANDROID DEBUG BRIDGE (ADB) DEPLOYMENT</div>
+                <h2 class="display-font">USB Debugging &amp; Headset Devices</h2>
+                <p class="muted">Connect Meta Quest 3S headsets or an Android Operator Tablet via USB-C to install the VR APK, enable wireless ADB, or open the Tablet Operator App.</p>
+              </div>
+              <div class="header-actions">
+                <button id="btn-scan-usb" class="btn btn-primary">SCAN USB DEVICES</button>
+              </div>
+            </div>
+
+            <div class="card hud-frame">
+              <div class="card-head">
+                <div>
+                  <h3 class="display-font">Connected USB Debugging Devices</h3>
+                  <p class="muted small" id="usb-status-line">Plug in Quest 3S or Android Tablet with USB Debugging enabled, then click SCAN USB DEVICES.</p>
+                </div>
+                <div class="usb-badges">
+                  <span class="mini-badge" id="usb-adb-badge">ADB: CHECKING</span>
+                  <span class="mini-badge" id="usb-apk-badge">APK: CHECKING</span>
+                </div>
+              </div>
+
+              <div id="usb-devices-grid" class="device-grid">
+                <div class="empty-state">No USB devices scanned yet. Connect your Quest 3S or Android tablet over USB-C, accept the "Allow USB Debugging" prompt on the device, and click <strong>SCAN USB DEVICES</strong>.</div>
+              </div>
+            </div>
+
+            <div class="card hud-frame">
+              <div class="card-head"><h3 class="display-font">Registered VR Headset Fleet</h3></div>
+              <form id="register-headset-form" class="inline-form">
+                <input id="reg-id" type="text" placeholder="Device ID (e.g. QUEST-01)" required />
+                <input id="reg-name" type="text" placeholder="Display Name (e.g. Bay 1 Quest 3S)" />
+                <input id="reg-player" type="text" placeholder="Player Callsign (e.g. Alpha-1)" />
+                <input id="reg-ip" type="text" placeholder="LAN IP (optional)" />
+                <button type="submit" class="btn btn-cyan">+ REGISTER HEADSET</button>
+              </form>
+              <div id="headsets-grid" class="device-grid"></div>
+            </div>
+          </section>
+
+          <!-- TAB 5: LIVE MONITOR -->
+          <section id="tab-monitor" class="tab-panel">
+            <div class="scoreboard-banner hud-frame">
+              <div class="sb-team sb-blue">
+                <span class="sb-label display-font">TEAM A — BLUE</span>
+                <span class="sb-score display-font" id="mon-score-a">0</span>
+              </div>
+              <div class="sb-center">
+                <span class="sb-mode" id="mon-mode">TIMED TEAM BATTLE</span>
+                <span class="sb-clock mono" id="mon-clock">05:00</span>
+                <span class="sb-status" id="mon-status">IDLE</span>
+              </div>
+              <div class="sb-team sb-red">
+                <span class="sb-label display-font">TEAM B — RED</span>
+                <span class="sb-score display-font" id="mon-score-b">0</span>
+              </div>
+            </div>
+
+            <div id="mon-winner-banner" class="winner-banner hidden"></div>
+
+            <div class="monitor-actions">
+              <button id="mon-btn-pause" class="btn btn-outline">PAUSE</button>
+              <button id="mon-btn-resume" class="btn btn-cyan">RESUME</button>
+              <button id="mon-btn-end" class="btn btn-danger">END MATCH</button>
+              <button id="mon-btn-reset" class="btn btn-ghost">RETURN TO WAITING ROOM</button>
+            </div>
+
+            <div class="two-col">
+              <div class="card hud-frame">
+                <div class="card-head"><h3 class="display-font txt-blue">TEAM A — BLUE TELEMETRY</h3></div>
+                <table class="data-table">
+                  <thead><tr><th>Soldier</th><th>Headset</th><th>HP</th><th>K</th><th>D</th><th>Score</th></tr></thead>
+                  <tbody id="mon-blue-rows"></tbody>
+                </table>
+              </div>
+              <div class="card hud-frame">
+                <div class="card-head"><h3 class="display-font txt-red">TEAM B — RED TELEMETRY</h3></div>
+                <table class="data-table">
+                  <thead><tr><th>Soldier</th><th>Headset</th><th>HP</th><th>K</th><th>D</th><th>Score</th></tr></thead>
+                  <tbody id="mon-red-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 6: RESULTS & HISTORY -->
+          <section id="tab-history" class="tab-panel">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">PERSISTENT ARCADE ARCHIVE</div>
+                <h2 class="display-font">Match Results &amp; History</h2>
+                <p class="muted">Completed VR multiplayer matches with scores and winners.</p>
+              </div>
+              <div class="header-actions">
+                <button id="btn-export-csv" class="btn btn-cyan">EXPORT CSV</button>
+              </div>
+            </div>
+
+            <div class="card hud-frame">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Match ID</th>
+                    <th>Date / Time</th>
+                    <th>Mode</th>
+                    <th>Arena</th>
+                    <th>Blue Score</th>
+                    <th>Red Score</th>
+                    <th>Winner</th>
+                    <th>Players</th>
+                  </tr>
+                </thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION STACK -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

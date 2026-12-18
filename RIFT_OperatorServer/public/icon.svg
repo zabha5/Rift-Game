@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141a24"/>
+      <stop offset="100%" stop-color="#090c10"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#f28500"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="92" fill="url(#bg)"/>
+  <rect x="22" y="22" width="468" height="468" rx="74" fill="none" stroke="#263244" stroke-width="8"/>
+  <polygon points="256,64 422,160 422,352 256,448 90,352 90,160" fill="none" stroke="url(#amber)" stroke-width="14"/>
+  <polygon points="256,104 388,180 388,332 256,408 124,332 124,180" fill="#101722" stroke="#2d8cff" stroke-width="4" stroke-opacity="0.7"/>
+  <path d="M180 340 L180 172 L274 172 C314 172 336 194 336 228 C336 256 320 274 294 282 L344 340 L294 340 L250 286 L222 286 L222 340 Z M222 208 L222 252 L268 252 C284 252 294 244 294 230 C294 216 284 208 268 208 Z" fill="url(#amber)"/>
+  <circle cx="152" cy="396" r="14" fill="#2d8cff"/>
+  <circle cx="360" cy="396" r="14" fill="#ff3b4e"/>
+</svg>
